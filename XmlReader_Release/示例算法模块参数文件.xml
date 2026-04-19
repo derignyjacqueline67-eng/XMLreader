@@ -1,0 +1,121 @@
+<!-- 文件名：算法模块名称.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 算法名Config -->
+<!-- 标记开发人员名字，方便界面开发者发现问题对接联系 -->
+<AlgorithmConfig
+    className="C++类名"
+    description="算法模块描述"
+    date="2026-04-14"
+    author="张敏、母岷政"
+    version="1.0">
+
+    <!-- 模块通用默认参数 -->
+    <Scenario name="DEFAULT" description="XX模块默认参数">
+        
+        <!-- 节点名称仅能从示例文件中选择，如不能覆盖请联系管理员添加 -->
+        <!-- 所有属性（Attributes）只能根据以下给定属性按需选择，如不能覆盖请联系管理员添加 -->
+        <!-- name:【必须】变量名，与代码保持一致
+             text:【必须】中文名称。尽量简短，UI控件名呈现
+             type:【必须】数据类型。仅从如下几类选择：bool、int、float、float_array、string
+             optional:true表示参数可以不赋值。没有该属性默认参数必须赋值。情形举例：掩膜文件路径可以不设置
+             enum:枚举选项。如: "HH,VV", "1,2,3"
+             ioType:"input"输入文件，"output"保存文件,"dir"选择文件夹
+             filetype:当输入为文件路径时用于标记输入文件类型。仅从如下几类选择：geotiff, hdf5, xml, csv
+             value:值
+             min:最小值。value >= min
+             max:最大值。value <= max
+             regExp:参数值校验的正则表达式
+             outFileUI:true输出文件路径需要在UI上呈现，方便用户点击查看
+             uiVisible:【必须】true表示需要展示在当前模块界面操作面板，false表示不让用户看到以保持界面简洁
+             isEditable:【必须】true表示可以让用户编辑，false表示不能让用户编辑或对用户编辑行为发出警告
+             description:【必须】参数的中文自然语言描述。尽量详细，辅助用户理解和调整参数
+         -->
+
+        <!-- 输入文件示例 -->
+        <Parameter name="slc_path"
+                   text="SLC文件"
+                   type="string" 
+                   ioType="input"
+                   filetype="geotiff"
+                   value="/mnt/d/test.slc" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   description="输入SLC文件路径" />
+
+        <!-- 可不赋值参数示例 -->
+        <Parameter name="mask_path"
+                   text="掩膜文件"
+                   type="string" 
+                   ioType="input"
+                   filetype="geotiff"
+                   value="/mnt/d/test.mask" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   outFileUI="true"
+                   description="输入掩膜文件路径" />
+
+        <!-- 输出文件示例 -->
+        <Parameter name="mli_path"
+                   text="MLI文件"
+                   ioType="output"
+                   type="string" 
+                   filetype="geotiff"
+                   value="/mnt/d/test.mli" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   outFileUI="true"
+                   description="输出MLI文件路径" />
+
+        <Parameter name="azimuth_looks"
+                   text="方位向视数"
+                   type="int" 
+                   value="5" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   description="方位向视数，用于多视处理降低斑点噪声" />
+
+        <!-- 枚举类型参数示例 -->
+        <Parameter name="pol_mode" 
+                   text="极化模式"
+                   type="string" 
+                   value="HH" 
+                   enum="HH,VV,HV,VH" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   description="极化模式选择" />
+
+        <!-- float类型参数示例 -->
+        <Parameter name="coherence_threshold" 
+                   text="相干性阈值"
+                   type="float" 
+                   value="0.3" 
+                   min="0.0" 
+                   max="1.0" 
+                   uiVisible="true" 
+                   isEditable="true" 
+                   description="相位解缠相干性阈值" />
+
+       <!-- float_array类型参数示例 -->
+       <Parameter name="bounding_box" 
+                   text="处理范围(经纬度)"
+                   type="float_array" 
+                   value="112.5;113.0;28.0;29.5" 
+                   optional="true"
+                   uiVisible="true" 
+                   isEditable="true" 
+                   description="处理范围，格式：minLon;maxLon;minLat;maxLat" />
+
+    </Scenario>
+
+    <!-- 特殊数据、特殊场景差异化参数设置 -->
+    <!-- 场景差异化参数是默认参数的子集 -->
+    <!-- 先读取默认参数，识别到特殊场景再更新对应参数 -->
+    <Scenario name="HighResTerraSAR" description="高分辨率数据处理(TerraSAR-X等)">
+    
+        <Parameter name="azimuth_looks" value="2" />
+        <Parameter name="coherence_threshold" value="0.1" />
+
+    </Scenario>
+
+</AlgorithmConfig>
